@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandip Gautam</title>
+<meta name="claude:search" content="One-screen homepage for a mechanical engineer. Three large doors in teal, rust and navy each hold a moving 3D model: a cutaway building with ducts for HVAC, a cooled chip for thermal-fluids, and a submarine with wing-tip vortices under a scanning satellite for R and D. A visitor picks the one they are hiring for and opens that portfolio. Landing page or link hub style.">
+<meta name="description" content="Sandip Gautam, mechanical engineer. Choose a portfolio: HVAC, thermal-fluids or R&amp;D.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1720);--ink:light-dark(#14324a,#fff);--mid:light-dark(#4d5f6b,#b4c6d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+body{display:grid;grid-template-rows:auto 1fr auto;min-height:100svh;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;position:relative;overflow-x:clip}
+header,footer{padding:clamp(16px,2.6vw,32px) max(4vw,18px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:700}header p{font-size:clamp(19px,2.2vw,26px);color:var(--mid)}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:420px}
+main a{color:#fff;text-decoration:none;display:grid;grid-template-rows:1fr auto}
+#a{background:#0b7285}#b{background:#a43f12}#c{background:#14324a}
+.t{position:relative;z-index:2;padding:0 clamp(18px,2.4vw,36px) clamp(22px,2.8vw,40px)}
+h2{font-size:clamp(30px,3.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:700}.t p{font-size:clamp(16px,1.4vw,20px);margin-top:8px}.t b{display:inline-block;margin-top:18px;font-weight:600;border-bottom:2px solid #fff;padding-bottom:3px}
+main a:hover .t b,main a:focus-visible .t b{border-width:5px;padding-bottom:0}main a:focus-visible{outline:4px solid #fff;outline-offset:-10px}
+#gl{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+footer{font-size:16px;padding-block:10px;align-items:center;justify-content:flex-start}footer a{color:var(--ink);padding:10px 0;text-underline-offset:4px}footer a:focus-visible{outline:3px solid #a43f12}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(170px,1fr))}main a{grid-template:1fr/minmax(0,1fr) minmax(0,1fr)}.v{order:2}.t{align-self:center;padding:14px 0 14px 18px}.t b{margin-top:10px}h2{font-size:29px}footer{gap:0 22px}}
+</style></head><body>
+<header><h1>Sandip Gautam</h1><p>What are you hiring for?</p></header>
+<main>
+<a id="a" href="https://gautamsandip.github.io/hvac-portfolio/"><span class="v"></span><span class="t"><h2>HVAC</h2><p>Airflow, heating and cooling for buildings</p><b>View portfolio</b></span></a>
+<a id="b" href="https://gautamsandip.github.io/thermal-fluids-portfolio/"><span class="v"></span><span class="t"><h2>Thermal-fluids</h2><p>Cooling and flow inside products</p><b>View portfolio</b></span></a>
+<a id="c" href="https://gautamsandip.github.io/experimental-fluids-portfolio/"><span class="v"></span><span class="t"><h2>R&amp;D</h2><p>Experiments, aerodynamics and CFD</p><b>View portfolio</b></span></a>
+</main>
+<footer><a href="mailto:sandipgautam787@gmail.com">sandipgautam787@gmail.com</a><a href="https://www.linkedin.com/in/sg177/">LinkedIn</a><a href="https://sandipgtm.com.np/cv/Resume.pdf">Resume</a></footer>
+<canvas id="gl" aria-hidden="true"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if(window.THREE){(()=>{
+const T=THREE,still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('gl');let R;
+try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+R.outputEncoding=T.sRGBEncoding;R.setScissorTest(true);R.setClearColor(0,0);
+const C=h=>new T.Color(h).convertSRGBToLinear(),std=(h,o={})=>new T.MeshStandardMaterial({color:C(h),roughness:.45,metalness:.25,...o});
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);return o};
+let sd=9;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const stage=(sky,ground,cam,size)=>{const s=new T.Scene(),root=new T.Group();s.add(root,new T.HemisphereLight(C(sky),C(ground),.8));const k=new T.DirectionalLight(0xffffff,1.1);k.position.set(-3,5,4);const f=new T.DirectionalLight(C(sky),.45);f.position.set(4,1,-3);s.add(k,f);return{s,root,dir:new T.Vector3(...cam).normalize(),size,cam:new T.PerspectiveCamera(28,1,.1,60),k:1,goal:1,t:0,px:0,py:0,gx:0,gy:0}};
+// moving streaks of air, drawn as one instanced mesh
+const M4=new T.Matrix4(),Q=new T.Quaternion(),S3=new T.Vector3(),V3=new T.Vector3(),X=new T.Vector3(1,0,0),D=new T.Vector3();
+const streaks=(n,len,th)=>{const g=new T.CylinderGeometry(th,th*.3,len,6);g.rotateZ(Math.PI/2);const m=new T.InstancedMesh(g,new T.MeshBasicMaterial({color:0xffffff}),n);m.frustumCulled=false;return m};
+const put=(m,i,x,y,z,dx,dy,dz,s)=>{D.set(dx,dy,dz).normalize();Q.setFromUnitVectors(X,D);M4.compose(V3.set(x,y,z),Q,S3.set(s,s,s));m.setMatrixAt(i,M4)};
+
+// ---------- HVAC: cutaway building with rooftop unit, ducts, diffusers and pipes ----------
+const building=()=>{const w=stage('#eefbff','#0a4a58',[.5,.12,1.3],2.38),r=w.root;r.position.set(0,-.1,0);
+ const F=[-1.45,-.6,.25,1.1],white=std('#e3ecef',{roughness:.7,metalness:0}),wall=std('#1d6172',{roughness:.8,metalness:0}),steel=std('#dfe8ec',{metalness:.4}),navy=std('#14324a',{roughness:.6}),box=(m,a,b,c,x,y,z)=>{const o=mesh(new T.BoxGeometry(a,b,c),m,x,y,z);r.add(o);return o};
+ for(const y of F)box(white,3.3,.07,1.8,0,y,0);
+ for(let i=0;i<3;i++){box(wall,3.3,.78,.04,0,F[i]+.425,-.88);for(const x of[-1.6,0,1.6])box(white,.07,.78,.07,x,F[i]+.425,.84);for(const x of[-1.05,-.45,.5,1.05])box(std('#5fb0c2',{roughness:.2}),.34,.36,.02,x,F[i]+.46,-.85)}
+ for(let i=0;i<3;i++)for(const x of[-.85,-.05,.75]){if(i===0&&x>.7)continue;const y=F[i]+.035;box(navy,.42,.025,.24,x,y+.23,.42);for(const a of[-.18,.18])box(navy,.025,.22,.2,x+a,y+.11,.42);box(steel,.2,.13,.015,x,y+.33,.38);r.add(mesh(new T.CylinderGeometry(.05,.065,.2,14),std('#f0b98d',{metalness:0}),x,y+.25,.66),mesh(new T.SphereGeometry(.055,16,12),std('#f7d9c0',{metalness:0}),x,y+.41,.66))}
+ const duct=(h)=>new T.MeshStandardMaterial({color:C(h),transparent:true,opacity:.62,roughness:.4,metalness:.2,depthWrite:false}),sup=duct('#3fb4f5'),ret=duct('#ff8a3c'),el={s:new T.LineBasicMaterial({color:C('#e6f9ff')}),r:new T.LineBasicMaterial({color:C('#ffd9c0')})};
+ const run=(m,l,a,b,t)=>{const g=new T.BoxGeometry(Math.abs(a[0]-b[0])+t,Math.abs(a[1]-b[1])+t,t),p=[(a[0]+b[0])/2,(a[1]+b[1])/2,a[2]];r.add(mesh(g,m,...p));const e=new T.LineSegments(new T.EdgesGeometry(g),l);e.position.set(...p);r.add(e)};
+ const sz=.3,rz=-.35,top=1.42,xs=-1.34,xr=1.34,dx=[-.85,-.05,.75];
+ run(sup,el.s,[-.95,top,sz],[xs,top,sz],.2);run(sup,el.s,[xs,top-.2,sz],[xs,F[1]-.23,sz],.2);run(ret,el.r,[.35,top,rz],[xr,top,rz],.2);run(ret,el.r,[xr,top-.2,rz],[xr,F[1]-.23,rz],.2);
+ const A=[],Rr=[];for(let i=0;i<3;i++){const y=F[i+1]-.23;run(sup,el.s,[xs+.18,y,sz],[.9,y,sz],.16);run(ret,el.r,[-.9,y,rz],[xr-.18,y,rz],.16);
+  for(const x of dx){r.add(mesh(new T.CylinderGeometry(.07,.15,.07,4,1),std('#ffffff',{metalness:0}),x,y-.12,sz));for(const q of[-.24,0,.24])A.push([[-.9,top,sz],[xs,top,sz],[xs,y,sz],[x,y,sz],[x,y-.14,sz],[x+q,y-.46,sz+.14+Math.abs(q)*.3]]);Rr.push([[x+.2,y-.42,rz+.12],[x+.2,y-.12,rz],[x+.2,y,rz],[xr,y,rz],[xr,top,rz],[.3,top,rz]])}}
+ // rooftop unit with coils, condenser with fans, pump and pipes
+ box(steel,1.35,.5,1,-.28,top,-.18);box(navy,1.37,.05,1.02,-.28,top-.24,-.18);for(const[x,c]of[[-.7,'#4db8e8'],[-.5,'#e8743a']])box(std(c),.12,.36,.02,x,top,.33);for(let i=0;i<6;i++)box(navy,.34,.025,.02,.12,top-.13+i*.055,.33);
+ box(steel,.95,.34,.62,1,F[3]+.21,.42);const fans=[.78,1.22].map(x=>{r.add(mesh(new T.CylinderGeometry(.19,.19,.06,32),navy,x,F[3]+.4,.42));const g=new T.Group();g.position.set(x,F[3]+.445,.42);for(let i=0;i<5;i++){const b=mesh(new T.BoxGeometry(.15,.012,.06),white,.09,0,0),h=new T.Group();b.rotation.x=.4;h.add(b);h.rotation.y=i/5*6.283;g.add(h)}r.add(g);return g});
+ const pipe=(c,p)=>{const m=std(c,{roughness:.35});for(let i=1;i<p.length;i++){const a=new T.Vector3(...p[i-1]),b=new T.Vector3(...p[i]),o=new T.Mesh(new T.CylinderGeometry(.028,.028,a.distanceTo(b),12),m);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());r.add(o,mesh(new T.SphereGeometry(.034,10,8),m,...p[i]))}};
+ pipe('#2f8fe0',[[.62,-1.2,.45],[.62,-1.2,.8],[1.5,-1.2,.8],[1.5,1.2,.8],[1.5,1.2,.42]]);pipe('#e0552a',[[.95,-1.05,.45],[.95,-1.05,.7],[1.4,-1.05,.7],[1.4,1.25,.7],[1.4,1.25,.42]]);
+ box(std('#3f7fb0'),.62,.32,.34,.82,-1.25,.36);const pm=mesh(new T.CylinderGeometry(.1,.1,.3,24),std('#e0672a'),.3,-1.3,.5);pm.rotation.z=Math.PI/2;r.add(pm);pipe('#2f8fe0',[[.3,-1.3,.5],[.62,-1.3,.5]]);
+ const prep=p=>{const v=p.map(q=>new T.Vector3(...q)),l=[0];for(let i=1;i<v.length;i++)l.push(l[i-1]+v[i].distanceTo(v[i-1]));return{v,l,L:l[l.length-1]}},flow=(list,n,col)=>{const P=list.map(prep),m=streaks(n,.13,.018),a=Array.from({length:n},(_,i)=>({p:P[i%P.length],d:rnd()*P[i%P.length].L,v:.85+rnd()*.3,o:[(rnd()-.5)*.09,(rnd()-.5)*.09]}));m.material.color.copy(C(col));r.add(m);return dt=>{a.forEach((q,i)=>{const{v,l,L}=q.p;q.d=(q.d+dt*.62*q.v)%L;let k=1;while(l[k]<q.d)k++;const f=(q.d-l[k-1])/(l[k]-l[k-1]),A=v[k-1],B=v[k];put(m,i,A.x+(B.x-A.x)*f+q.o[0]*.6,A.y+(B.y-A.y)*f+q.o[1],A.z+(B.z-A.z)*f+q.o[0],B.x-A.x,B.y-A.y,B.z-A.z,Math.min(1,q.d*6,(L-q.d)*5))});m.instanceMatrix.needsUpdate=true}},f1=flow(A,330,'#ffffff'),f2=flow(Rr,150,'#ffd08a');
+ w.step=dt=>{f1(dt);f2(dt);for(const g of fans)g.rotation.y+=dt*6};return w};
+
+// ---------- Thermal-fluids: air through a hot heat sink ----------
+const sink=()=>{const w=stage('#fff1e6','#5a1f08',[.72,.72,1.2],2.15),r=w.root;r.position.y=.12;
+ r.add(mesh(new T.BoxGeometry(3.7,.09,2.5),std('#14324a',{roughness:.6}),0,-.86,0));
+ const gold=std('#f2c14e',{metalness:.6,roughness:.35});for(let i=0;i<22;i++)r.add(mesh(new T.BoxGeometry(.09,.1,.16),gold,-1.7+i*.162,-.855,1.19));
+ const chip=std('#ff8a3c',{emissive:C('#ff5a14'),emissiveIntensity:.8});r.add(mesh(new T.BoxGeometry(1.25,.13,1.25),chip,0,-.75,0));
+ const col=(g,y0,y1)=>{const p=g.attributes.position,c=new Float32Array(p.count*3),h=C('#ff7a2e'),q=C('#eef4f7'),o=new T.Color();for(let i=0;i<p.count;i++){o.copy(h).lerp(q,Math.pow(Math.min(1,Math.max(0,(p.getY(i)-y0)/(y1-y0))),1.15));o.toArray(c,i*3)}g.setAttribute('color',new T.BufferAttribute(c,3));return g},vm=std('#ffffff',{vertexColors:true,roughness:.35,metalness:.3});
+ r.add(mesh(col(new T.BoxGeometry(1.75,.14,1.62),-.3,2),vm,0,-.61,0));const fg=col(new T.BoxGeometry(1.75,1.12,.045,1,12,1),-.56,.5);for(let i=0;i<9;i++)r.add(mesh(fg,vm,0,.02,-.76+i*.19));
+ const dark=std('#0b1c28',{roughness:.5}),tin=std('#dfe8ec',{metalness:.5});for(const[x,z]of[[-1.42,-.75],[-1.42,-.3],[1.4,-.8]]){r.add(mesh(new T.CylinderGeometry(.15,.15,.42,28),dark,x,-.61,z),mesh(new T.CylinderGeometry(.13,.13,.02,28),tin,x,-.395,z))}for(const[x,z,a,b]of[[1.35,.1,.5,.42],[1.35,.75,.42,.3],[-1.4,.55,.45,.6]])r.add(mesh(new T.BoxGeometry(a,.12,b),dark,x,-.76,z));
+ const n=170,m=streaks(n,.26,.017),a=Array.from({length:n},(_,i)=>({u:rnd(),y:-.42+rnd()*1.05,z:-.855+(i%10)*.19+(rnd()-.5)*.07,v:.85+rnd()*.3,p:rnd()*6})),c1=C('#cdeeff'),c2=C('#ffd34d'),o=new T.Color();for(let i=0;i<n;i++)m.setColorAt(i,c1);r.add(m);
+ w.step=dt=>{chip.emissiveIntensity=.8+.35*Math.sin(w.t*2.2);for(let i=0;i<n;i++){const q=a[i];q.u=(q.u+dt*.2*q.v)%1;const x=-2.5+q.u*5,h=Math.min(1,Math.max(0,(x+.8)/1.6)),k=Math.max(0,x-.9),e=Math.min(1,q.u*7,(1-q.u)*7),y=q.y+k*.1*Math.sin(x*5-w.t*4+q.p)+h*.1;put(m,i,x,y,q.z*(1+k*.12),1,k*.35*Math.cos(x*5-w.t*4+q.p),0,e);m.setColorAt(i,o.copy(c1).lerp(c2,h*(1.15-(q.y+.42)*.5)))}m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true};return w};
+
+// ---------- R&D: submarine, wing-tip vortex pair, ocean surface and satellite ----------
+const PATH=[[0.5,1.46],[0.51,1.33],[0.52,1.17],[0.54,1.03],[0.57,0.9],[0.61,0.8],[0.67,0.71],[0.76,0.66],[0.85,0.63],[0.96,0.64],[1.08,0.67],[1.18,0.73],[1.27,0.8],[1.32,0.89],[1.35,0.98],[1.35,1.05],[1.32,1.1],[1.28,1.14],[1.23,1.15],[1.19,1.14],[1.16,1.1],[1.15,1.05],[1.17,1.0],[1.2,0.96],[1.25,0.92],[1.31,0.9],[1.38,0.89],[1.44,0.9],[1.48,0.91]];// lateral position and depth from a Navier-Stokes solution; spread and rebound are reduced below so the pair stays in view
+const ocean=()=>{const w=stage('#e6f6ff','#0f2a3d',[.36,.62,1.2],2.36),r=w.root,x0=-1.35,L=3.4,top=.42,sc=.86,y0=top-1.5*sc;r.position.set(-.22,-.12,0);
+ const im=PATH.reduce((m,p,i)=>p[1]<PATH[m][1]?i:m,0),dm=PATH[im][1],TR=PATH.map(([y,d],i)=>[.43+(y-.5)*.27,i<im?.2+(d-dm)*(1.5*sc-.2)/(1.5-dm):.2+(d-dm)*.26]);
+ const at=k=>{const q=Math.min(.9999,Math.max(0,k))*(TR.length-1),i=Math.floor(q),f=q-i,a=TR[i],b=TR[i+1];return[a[0]+(b[0]-a[0])*f,top-(a[1]+(b[1]-a[1])*f)]},hit=im/(TR.length-1);
+ // submarine, nose to the left
+ const sub=new T.Group();sub.position.set(-1.35,y0,0);r.add(sub);const hull=std('#c9d8e0',{roughness:.4,metalness:.3}),dk=std('#5f7f92',{roughness:.5}),pr=[];for(let i=0;i<=40;i++){const u=i/40,R=u<.2?Math.sqrt(1-((.2-u)/.2)**2):u<.62?1:Math.pow(Math.cos((u-.62)/.38*Math.PI/2*.88),.9);pr.push(new T.Vector2(Math.max(.001,.235*R),-(u-.45)*2.05))}
+ const hb=new T.Mesh(new T.LatheGeometry(pr,48),hull);hb.rotation.z=Math.PI/2;sub.add(hb);
+ const foil=(c,t,sp)=>{const q=new T.Shape(),N=20,th=x=>5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4);q.moveTo(0,0);for(let i=1;i<=N;i++)q.lineTo(i/N*c,th(i/N)*c);for(let i=N-1;i>0;i--)q.lineTo(i/N*c,-th(i/N)*c);return new T.ExtrudeGeometry(q,{depth:sp,bevelEnabled:false})};
+ const sail=new T.Mesh(foil(.5,.2,.27),hull);sail.rotation.x=-Math.PI/2;sail.position.set(-.5,.18,0);sub.add(sail);for(const[x,h]of[[-.32,.2],[-.24,.13]])sub.add(mesh(new T.CylinderGeometry(.013,.013,h,8),dk,x,.45+h/2,0));
+ for(const s of[1,-1]){const o=new T.Mesh(foil(.34,.13,.34),std('#ff9a5c',{metalness:.1}));o.position.set(-.12,0,s>0?.18:-.52);o.rotation.z=-.14;sub.add(o)}
+ for(let i=0;i<4;i++){const o=new T.Mesh(foil(.2,.14,.2),dk),h=new T.Group();o.position.set(.72,0,.09);h.add(o);h.rotation.x=i*Math.PI/2+Math.PI/4;sub.add(h)}
+ const ring=new T.Mesh(new T.CylinderGeometry(.2,.17,.2,40,1,true),std('#e9f1f4',{side:T.DoubleSide,metalness:.4}));ring.rotation.z=Math.PI/2;ring.position.x=1.12;sub.add(ring);const rot=new T.Group();rot.position.x=1.12;for(let i=0;i<7;i++){const b=mesh(new T.BoxGeometry(.018,.15,.08),std('#f2c14e',{metalness:.5}),0,.095,0),h=new T.Group();b.rotation.y=.7;h.add(b);h.rotation.x=i/7*6.283;rot.add(h)}const cone=mesh(new T.ConeGeometry(.045,.16,20),dk,.04,0,0);cone.rotation.z=-Math.PI/2;rot.add(cone);sub.add(rot);
+ // smooth ribbons: a tube whose centre line is recomputed every frame
+ const tube=(N,K,c,o={})=>{const g=new T.BufferGeometry(),p=new T.BufferAttribute(new Float32Array(N*K*3),3),q=new T.BufferAttribute(new Float32Array(N*K*3),3),ix=[];for(let i=0;i<N-1;i++)for(let j=0;j<K;j++){const a=i*K+j,b=i*K+(j+1)%K;ix.push(a,b,a+K,b,b+K,a+K)}g.setAttribute('position',p);g.setAttribute('normal',q);g.setIndex(ix);const m=new T.Mesh(g,std(c,{roughness:.35,metalness:.05,side:T.DoubleSide,emissive:C(c),emissiveIntensity:.28,...o}));m.frustumCulled=false;r.add(m);const pt=new Float32Array(N*3),A=new T.Vector3(),B=new T.Vector3(),D2=new T.Vector3(),up=new T.Vector3(.13,.21,.97).normalize();
+  return(fn,rad)=>{for(let i=0;i<N;i++)fn(i/(N-1),pt,i*3);for(let i=0;i<N;i++){const a=Math.max(0,i-1)*3,b=Math.min(N-1,i+1)*3,e=rad(i/(N-1));D2.set(pt[b]-pt[a],pt[b+1]-pt[a+1],pt[b+2]-pt[a+2]).normalize();A.crossVectors(D2,up).normalize();B.crossVectors(D2,A);for(let j=0;j<K;j++){const h=j/K*6.2832,c=Math.cos(h),s=Math.sin(h),k=(i*K+j)*3,nx=A.x*c+B.x*s,ny=A.y*c+B.y*s,nz=A.z*c+B.z*s;q.array[k]=nx;q.array[k+1]=ny;q.array[k+2]=nz;p.array[k]=pt[i*3]+nx*e;p.array[k+1]=pt[i*3+1]+ny*e;p.array[k+2]=pt[i*3+2]+nz*e}}p.needsUpdate=q.needsUpdate=true}};
+ const V=[];for(const s of[1,-1]){for(let k=0;k<3;k++)V.push({s,k,up:tube(330,6,s>0?'#58c4ff':'#ff8b4d')});V.push({s,k:-1,up:tube(180,6,'#fff3c4')})}
+ // ocean surface: swell plus the vortex signature, coloured by height where the satellite has just scanned
+ const nx=120,nz=72,SW=4.5,SD=3.3,sg=new T.PlaneGeometry(SW,SD,nx,nz);sg.rotateX(-Math.PI/2);const sp=sg.attributes.position,col=new Float32Array(sp.count*4),ca=new T.BufferAttribute(col,4);sg.setAttribute('color',ca);const surf=new T.Mesh(sg,new T.MeshStandardMaterial({vertexColors:true,transparent:true,side:T.DoubleSide,roughness:.35,metalness:.1,depthWrite:false}));surf.renderOrder=2;r.add(surf);
+ const gi=[];for(let j=0;j<=nz;j+=4)for(let i=0;i<nx;i++)gi.push(j*(nx+1)+i,j*(nx+1)+i+1);for(let i=0;i<=nx;i+=4)for(let j=0;j<nz;j++)gi.push(j*(nx+1)+i,(j+1)*(nx+1)+i);const lg=new T.BufferGeometry();lg.setAttribute('position',sp);lg.setAttribute('color',ca);lg.setIndex(gi);const ln=new T.LineSegments(lg,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.5}));ln.renderOrder=3;r.add(ln);
+ const cz=[],cd=[];for(let i=0;i<=nx;i++){const x=-SW/2+i/nx*SW,u=(x-x0)/L,[z,y]=at(u);cz.push(z);cd.push(u<.08?0:Math.exp(-(((top-y)/.5)**2))*1.25)}
+ // satellite and its scan line
+ const sat=new T.Group();r.add(sat);sat.add(mesh(new T.BoxGeometry(.24,.26,.24),std('#f2c14e',{metalness:.6,roughness:.3})));const pan=std('#2f6fd0',{roughness:.25,metalness:.4});for(const s of[1,-1]){sat.add(mesh(new T.BoxGeometry(.035,.03,.12),hull,0,0,s*.17));for(const q of[0,1])sat.add(mesh(new T.BoxGeometry(.3,.02,.3),pan,0,0,s*(.38+q*.33)))}const dish=mesh(new T.ConeGeometry(.12,.09,28,1,true),std('#ffffff',{side:T.DoubleSide}),0,-.17,0);sat.add(dish);sat.rotation.x=.12;
+ const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(new Float32Array([0,0,0,0,0,0,0,0,0]),3));const beam=new T.Mesh(bg,new T.MeshBasicMaterial({color:C('#ffe08a'),transparent:true,opacity:.26,side:T.DoubleSide,depthWrite:false}));beam.frustumCulled=false;beam.renderOrder=4;const bl=new T.LineLoop(bg,new T.LineBasicMaterial({color:C('#ffe08a')}));bl.frustumCulled=false;bl.renderOrder=5;r.add(beam,bl);
+ const base=C('#1f5c78'),lo=C('#1457e6'),mid=C('#d9eef5'),hi=C('#ff6a1f'),o=new T.Color();let ph=0,sc0=0;
+ w.step=dt=>{rot.rotation.x+=dt*7;ph+=dt*.075;sc0=(sc0+dt*.1)%1;const xb=-1+sc0*3.2,sy=1.5;sat.position.set(xb,sy,0);const bp=bg.attributes.position;bp.setXYZ(0,xb,sy-.2,0);bp.setXYZ(1,xb,top,-1.4);bp.setXYZ(2,xb,top,1.4);bp.needsUpdate=true;
+  const sig=(x,zz)=>{const z=Math.abs(zz),q=Math.min(nx-1e-3,Math.max(0,(x/SW+.5)*nx)),i=Math.floor(q),f=q-i,c=cz[i]+(cz[i+1]-cz[i])*f,m=cd[i]+(cd[i+1]-cd[i])*f,d=z-c;return m*(-.15*Math.exp(-d*d/.022)*(.78+.22*Math.sin(x*9-w.t*2.2))+.075*Math.exp(-z*z/.07)+(z<c?.03*Math.sin(x*22-w.t*2.2)*Math.exp(-((z-c*.45)**2)/.04):0))},swell=(x,z)=>.013*Math.sin(x*4.2+z*2.6-w.t*1.6)+.008*Math.sin(x*2-z*5+w.t*1.2);
+  for(const{s,k,up}of V){if(k>=0)up((u,p,o)=>{const[z,y]=at(u),e=Math.min(1,u*8),q=(.035+.12*Math.min(1,u*2.2))*e,a=-(k/3*6.2832+u*58-w.t*2.4),x=x0+.05+u*L,Z=s*(z+q*Math.cos(a));p[o]=x;p[o+1]=Math.min(top+sig(x,Z)-.03,y+q*Math.sin(a));p[o+2]=Z},u=>.019*Math.min(1,u*12,(1-u)*9));
+   else up((v,p,o)=>{const u=hit*.86+v*(1-hit*.86),[z,y]=at(u),x=x0+.05+u*L,a=1.35-v*7.2+.12*Math.sin(w.t*1.3+v*5),q=.215-.03*v,Z=s*(z+q*Math.cos(a));p[o]=x;p[o+1]=Math.min(top+sig(x,Z)-.02,y+q*Math.sin(a));p[o+2]=Z},v=>.01*Math.min(1,v*9,(1-v)*6))}
+  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const k=j*(nx+1)+i,x=sp.getX(k),zz=sp.getZ(k),h=sig(x,zz),sw=swell(x,zz);sp.setY(k,top+h+sw);
+   let age=xb-x;if(age<0)age+=3.2;const m=x<-1||x>2.2||Math.abs(zz)>1.4?0:Math.exp(-age*.5),v=Math.max(-1,Math.min(1,(h+sw*.3)/.07));o.copy(mid).lerp(v<0?lo:hi,Math.abs(v));o.lerp(base,1-m*.95);col[k*4]=o.r;col[k*4+1]=o.g;col[k*4+2]=o.b;col[k*4+3]=.3+m*(.12+.42*Math.abs(v))}
+  sp.needsUpdate=ca.needsUpdate=true;sg.computeVertexNormals()};return w};
+
+const W=[['a',building()],['b',sink()],['c',ocean()]].map(([id,w])=>{const el=document.getElementById(id);w.el=el;w.v=el.querySelector('.v');const on=()=>{w.goal=2.3},off=()=>{w.goal=1;w.gx=w.gy=0};el.addEventListener('pointerenter',on);el.addEventListener('pointerleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off);el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();w.gx=(e.clientX-b.left)/b.width-.5;w.gy=(e.clientY-b.top)/b.height-.5});return w});
+let cw=0,ch=0;const Y=new T.Vector3(0,1,0),draw=()=>{const bw=document.body.clientWidth,bh=document.body.scrollHeight;if(bw!==cw||bh!==ch){cw=bw;ch=bh;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(cw,ch)}
+ const o=document.body.getBoundingClientRect();for(const w of W){const b=w.v.getBoundingClientRect(),x=b.left-o.left,y=b.top-o.top;if(b.width<2||b.height<2)continue;R.setViewport(x,ch-y-b.height,b.width,b.height);R.setScissor(x,ch-y-b.height,b.width,b.height);
+  const c=w.cam,as=b.width/b.height,dist=w.size/Math.sin(c.fov*Math.PI/360)/Math.min(1.12,as)*.98/(1+.05*(w.k-1));c.aspect=as;c.position.copy(w.dir).applyAxisAngle(Y,-w.px*.7+.06*Math.sin(w.t*.35)).multiplyScalar(dist);c.position.y+=w.py*dist*.25;c.lookAt(0,0,0);c.updateProjectionMatrix();R.render(w.s,c)}};
+const go=dt=>{for(const w of W){const e=Math.min(1,dt*4);w.k+=(w.goal-w.k)*e;w.px+=(w.gx-w.px)*e;w.py+=(w.gy-w.py)*e;w.t+=dt*w.k;w.step(dt*w.k)}};
+for(let i=0;i<30;i++)go(.03);draw();
+if(still){const size=new ResizeObserver(draw);size.observe(document.body)}else{let last=performance.now();const tick=n=>{go(Math.min(.05,(n-last)/1000));last=n;draw();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+})()}
+</script></body></html>
